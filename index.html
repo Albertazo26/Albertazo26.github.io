@@ -6,7 +6,12 @@
 <title>Dex Bridge</title>
 <meta name="description" content="Dex Bridge is a private, single-user connector between a personal knowledge assistant and its owner's Google account.">
 <style>
-  :root { --ink:#1d2433; --muted:#5b6475; --line:#e3e6ec; --accent:#2f5bd3; --bg:#fbfbfd; }
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#e3e6ec; --accent:#2f5bd3; --bg:#fbfbfd; --card:#ffffff; color-scheme:light; }
+  :root[data-theme="dark"] { --ink:#e6e9ef; --muted:#a3abba; --line:#2c3340; --accent:#7ea2ff; --bg:#12151b; --card:#1a1f27; color-scheme:dark; }
+  body { transition:background .2s, color .2s; }
+  .theme-toggle { position:fixed; top:16px; right:16px; display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink); font:inherit; font-size:14px; cursor:pointer; }
+  .theme-toggle:hover { border-color:var(--accent); }
+  .theme-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
   main { max-width:720px; margin:0 auto; padding:72px 24px 48px; }
@@ -18,11 +23,15 @@
   ul { padding-left:20px; }
   a { color:var(--accent); text-decoration:none; }
   a:hover { text-decoration:underline; }
-  .card { border:1px solid var(--line); border-radius:12px; background:#fff; padding:20px 24px; margin-top:32px; }
+  .card { border:1px solid var(--line); border-radius:12px; background:var(--card); padding:20px 24px; margin-top:32px; }
   footer { border-top:1px solid var(--line); margin-top:56px; padding-top:20px; font-size:14px; color:var(--muted); display:flex; gap:20px; flex-wrap:wrap; }
 </style>
+<script>
+  (function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
+</script>
 </head>
 <body>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark mode"></button>
 <main>
   <div class="mark" aria-hidden="true">D</div>
   <h1>Dex Bridge</h1>
@@ -44,5 +53,10 @@
     <a href="privacy.html">Privacy policy</a>
   </footer>
 </main>
+<script>
+  (function(){var b=document.getElementById('theme-toggle'),r=document.documentElement;
+  function label(){var d=r.getAttribute('data-theme')==='dark';b.textContent=d?'\u2600\uFE0F  Light mode':'\uD83C\uDF19  Dark mode';b.setAttribute('aria-pressed',d);}
+  b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);localStorage.setItem('theme',n);label();});label();})();
+</script>
 </body>
 </html>
